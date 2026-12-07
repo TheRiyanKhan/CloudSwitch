@@ -1,0 +1,11 @@
+{
+  "rules": {
+    ".read": "auth != null && (auth.token.email == 'admin@shas-01.com' || auth.token.email == 'esp32-demo@example.com')",
+    ".write": "auth != null && (auth.token.email == 'admin@shas-01.com' || auth.token.email == 'esp32-demo@example.com')",
+    "devices": {
+      "$deviceId": {
+        ".validate": "newData.hasChildren(['id', 'name', 'pin', 'state']) && newData.child('id').isString() && newData.child('name').isString() && newData.child('pin').isNumber() && newData.child('pin').val() >= 2 && newData.child('pin').val() <= 11 && newData.child('state').isBoolean()"
+      }
+    }
+  }
+}

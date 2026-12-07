@@ -1,0 +1,19 @@
+esp32/config.h
+.pio/
+.DS_Store
+node_modules/
+
+# --- Secrets (never upload) ---
+web/firebase-config.js
+*.env
+.env*
+
+# --- Build / editor junk ---
+esp32/.vscode/
+**/.DS_Store
+
+# --- Not part of CloudSwitch source ---
+outputs/
+docs/Bank_Management_System_Final_Report.pdf
+docs/C++ Project Report Sample Format.docx
+docs/main.cpp

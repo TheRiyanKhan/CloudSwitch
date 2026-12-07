@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Home Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="loginView" class="login-view">
+      <div class="brand-mark">⌂</div>
+      <h1>Smart Home</h1>
+      <p>Secure classroom IoT dashboard</p>
+      <form id="loginForm" class="form-panel">
+        <label>
+          Username
+          <input id="usernameInput" autocomplete="username" value="admin" required>
+        </label>
+        <label>
+          Password
+          <input id="passwordInput" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-button" type="submit">Login</button>
+        <span id="loginMessage" class="message"></span>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard-view" hidden>
+      <header class="top-bar">
+        <div>
+          <span class="eyebrow">Firebase Live</span>
+          <h1>Devices</h1>
+        </div>
+        <div class="top-actions">
+          <button id="voiceButton" class="icon-button" title="Voice command">🎙</button>
+          <button id="settingsButton" class="icon-button" title="Change password">⚙</button>
+          <button id="logoutButton" class="icon-button" title="Logout">↪</button>
+        </div>
+      </header>
+
+      <section class="status-strip">
+        <span id="connectionStatus">Connecting...</span>
+        <span id="deviceCounter">0 / 10 devices</span>
+      </section>
+
+      <section id="deviceGrid" class="device-grid"></section>
+
+      <button id="addButton" class="floating-button" title="Add device">+</button>
+    </section>
+  </main>
+
+  <dialog id="deviceDialog">
+    <form id="deviceForm" method="dialog" class="dialog-body">
+      <h2 id="deviceDialogTitle">Add Device</h2>
+      <input id="deviceIdInput" type="hidden">
+      <label>
+        Device name
+        <input id="deviceNameInput" required maxlength="32">
+      </label>
+      <label>
+        Device type
+        <select id="deviceTypeInput">
+          <option value="light">Light</option>
+          <option value="fan">Fan</option>
+          <option value="tv">TV</option>
+          <option value="socket">Socket</option>
+          <option value="generic">Other</option>
+        </select>
+      </label>
+      <label>
+        Relay pin
+        <select id="devicePinInput"></select>
+      </label>
+      <menu>
+        <button type="button" id="cancelDeviceButton">Cancel</button>
+        <button class="primary-button" type="submit">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="timerDialog">
+    <form id="timerForm" method="dialog" class="dialog-body">
+      <h2>Timer & Schedule</h2>
+      <input id="timerDeviceIdInput" type="hidden">
+      <label>
+        Turn OFF after minutes
+        <input id="timerMinutesInput" type="number" min="1" max="600" placeholder="30">
+      </label>
+      <label>
+        Daily ON time
+        <input id="scheduleOnInput" type="time">
+      </label>
+      <label>
+        Daily OFF time
+        <input id="scheduleOffInput" type="time">
+      </label>
+      <menu>
+        <button type="button" id="clearTimerButton">Clear</button>
+        <button class="primary-button" type="submit">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="passwordDialog">
+    <form id="passwordForm" method="dialog" class="dialog-body">
+      <h2>Change Password</h2>
+      <label>
+        Current password
+        <input id="oldPasswordInput" type="password" required>
+      </label>
+      <label>
+        New password
+        <input id="newPasswordInput" type="password" minlength="4" required>
+      </label>
+      <menu>
+        <button type="button" id="cancelPasswordButton">Cancel</button>
+        <button class="primary-button" type="submit">Update</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

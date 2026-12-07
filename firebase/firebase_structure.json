@@ -1,0 +1,35 @@
+{
+  "users": {
+    "admin": {
+      "password": "admin123"
+    }
+  },
+  "devices": {
+    "device_1": {
+      "id": "device_1",
+      "name": "Bedroom Light",
+      "icon": "lightbulb",
+      "pin": 2,
+      "state": false,
+      "type": "light",
+      "timerEndsAt": 0,
+      "scheduleOn": "",
+      "scheduleOff": ""
+    },
+    "device_2": {
+      "id": "device_2",
+      "name": "Fan",
+      "icon": "fan",
+      "pin": 3,
+      "state": false,
+      "type": "fan",
+      "timerEndsAt": 0,
+      "scheduleOn": "",
+      "scheduleOff": ""
+    }
+  },
+  "settings": {
+    "maxDevices": 10,
+    "updatedAt": 0
+  }
+}
