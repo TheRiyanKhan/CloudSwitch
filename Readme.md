@@ -1,5 +1,26 @@
-# 🏠 Smart Home Automation System
-## ESP32 + Arduino UNO + Firebase Based IoT Project
+# ☁️ CloudSwitch — Smart Home Automation System
+### ESP32 + Arduino UNO + Firebase IoT project
+
+Control real home appliances from anywhere in the world: a web dashboard with login, voice commands and timers sends commands through Firebase to an ESP32, which drives relays through an Arduino UNO.
+
+<p align="center">
+  <img src="docs/images/prototype.jpg" alt="CloudSwitch working prototype: ESP32 and Arduino UNO on a breadboard wired to a 2-channel relay module" width="380">
+  <br><em>Working prototype: ESP32 + Arduino UNO + 2-channel relay module</em>
+</p>
+
+## 🗺️ How it works
+
+```mermaid
+flowchart LR
+    U["📱 User<br/>Phone / Laptop"] -->|"Tap, timer or voice"| D["🌐 Web Dashboard<br/>HTML · CSS · JS"]
+    D -->|"Writes device state"| F[("☁️ Firebase<br/>Realtime Database")]
+    F -->|"Live updates over WiFi"| E["📡 ESP32<br/>WiFi + cloud controller"]
+    E -->|"Serial commands<br/>e.g. LIGHT_ON"| A["🔧 Arduino UNO<br/>Relay controller"]
+    A -->|"GPIO signals"| R["⚡ Relay Module"]
+    R --> L["💡 Appliances<br/>Light · Fan · TV · Socket"]
+```
+
+**Built with:** C++ (OOP) · ESP32 · Arduino UNO · Firebase Realtime Database · HTML/CSS/JavaScript · Web Speech API
 
 ---
 
